@@ -309,6 +309,9 @@
     .ministry-icon { display: grid; width: 46px; height: 46px; flex: 0 0 auto; place-items: center; border-radius: 15px; background: #fae6d2; color: var(--brand-orange); }
     .ministry-icon .icon { width: 21px; height: 21px; }
     .ministry-card h3 { margin: 1px 0 6px; font: 600 1.1rem var(--serif); }
+    .ministry-trigger { padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+    .ministry-trigger:hover { color: var(--brand-orange); }
+    .ministry-trigger:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 4px; }
     .ministry-card p { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.6; }
 
     .events { padding: 102px 0 108px; background: #f7eee4; }
@@ -736,8 +739,8 @@
           <article class="ministry-card" data-reveal><span class="ministry-icon"><svg class="icon"><use href="#i-book"/></svg></span><div><h3>Usher Ministry</h3><p>Creating a warm, hospitable atmosphere from the moment you walk through the door.</p></div></article>
           <article class="ministry-card" data-reveal><span class="ministry-icon"><svg class="icon"><use href="#i-hands"/></svg></span><div><h3>Media &amp; Art Ministry</h3><p>Creating and sharing artistic expressions to glorify God.</p></div></article>
           <article class="ministry-card" data-reveal><span class="ministry-icon"><svg class="icon"><use href="#i-users"/></svg></span><div><h3>Children's Ministry</h3><p>Building friendships and exploring the Bible in a fun, welcoming space for kids.</p></div></article>
-          <article class="ministry-card" data-reveal><span class="ministry-icon"><svg class="icon"><use href="#i-leaf"/></svg></span><div><h3>Men's Ministry</h3><p>Growing together in brotherhood, faith, and accountability around God's Word.</p></div></article>
-          <article class="ministry-card" data-reveal><span class="ministry-icon"><svg class="icon"><use href="#i-spark"/></svg></span><div><h3>Women's Ministry</h3><p>Offering your time, care, and encouragement to build community and make gatherings meaningful.</p></div></article>
+          <article class="ministry-card" data-reveal><span class="ministry-icon"><svg class="icon"><use href="#i-leaf"/></svg></span><div><h3><button class="ministry-trigger" id="mens-ministry-trigger" type="button" aria-haspopup="dialog" aria-controls="mens-ministry-dialog">Men's Ministry</button></h3><p>Growing together in brotherhood, faith, and accountability around God's Word.</p></div></article>
+          <article class="ministry-card" data-reveal><span class="ministry-icon"><svg class="icon"><use href="#i-spark"/></svg></span><div><h3><button class="ministry-trigger" id="womens-ministry-trigger" type="button" aria-haspopup="dialog" aria-controls="womens-ministry-dialog">Women's Ministry</button></h3><p>Offering your time, care, and encouragement to build community and make gatherings meaningful.</p></div></article>
         </div>
       </div>
     </section>
@@ -889,6 +892,26 @@
       <img src="kids.png" alt="Children sharing their faith activity">
       <img src="youth.png" alt="Youth spending time together outdoors">
     </div>
+  </dialog>
+
+  <dialog class="prayer-dialog" id="mens-ministry-dialog" aria-labelledby="mens-ministry-dialog-title">
+    <div class="prayer-dialog-header">
+      <h2 id="mens-ministry-dialog-title">Men's Ministry</h2>
+      <form method="dialog">
+        <button class="prayer-dialog-close" type="submit" aria-label="Close Men's Ministry photo">&times;</button>
+      </form>
+    </div>
+    <img src="Men's%20Ministry.png" alt="Men's Ministry members gathered together">
+  </dialog>
+
+  <dialog class="prayer-dialog" id="womens-ministry-dialog" aria-labelledby="womens-ministry-dialog-title">
+    <div class="prayer-dialog-header">
+      <h2 id="womens-ministry-dialog-title">Women's Ministry</h2>
+      <form method="dialog">
+        <button class="prayer-dialog-close" type="submit" aria-label="Close Women's Ministry photo">&times;</button>
+      </form>
+    </div>
+    <img src="Women's%20Ministry.png" alt="Women's Ministry members gathered together">
   </dialog>
 
   <button class="back-to-top" id="back-to-top" type="button" aria-label="Go to top" title="Go to top">
@@ -1055,6 +1078,22 @@
     sundayWorshipTrigger.addEventListener("click", () => sundayWorshipDialog.showModal());
     sundayWorshipDialog.addEventListener("click", (event) => {
       if (event.target === sundayWorshipDialog) sundayWorshipDialog.close();
+    });
+
+    const mensMinistryTrigger = document.querySelector("#mens-ministry-trigger");
+    const mensMinistryDialog = document.querySelector("#mens-ministry-dialog");
+
+    mensMinistryTrigger.addEventListener("click", () => mensMinistryDialog.showModal());
+    mensMinistryDialog.addEventListener("click", (event) => {
+      if (event.target === mensMinistryDialog) mensMinistryDialog.close();
+    });
+
+    const womensMinistryTrigger = document.querySelector("#womens-ministry-trigger");
+    const womensMinistryDialog = document.querySelector("#womens-ministry-dialog");
+
+    womensMinistryTrigger.addEventListener("click", () => womensMinistryDialog.showModal());
+    womensMinistryDialog.addEventListener("click", (event) => {
+      if (event.target === womensMinistryDialog) womensMinistryDialog.close();
     });
 
     const revealItems = document.querySelectorAll("[data-reveal]");
