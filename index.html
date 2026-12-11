@@ -395,8 +395,81 @@
     .footer-links { display: flex; gap: 20px; color: #62574e; font-size: .73rem; }
     .footer-links a:hover { color: var(--brand-orange); }
 
+    .theme-toggle {
+      display: inline-flex;
+      min-width: 42px;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      font-size: .78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .theme-toggle:hover { border-color: var(--brand-orange); color: var(--brand-orange); }
+    .theme-toggle .icon { width: 19px; height: 19px; }
+    .theme-toggle .theme-icon-dark { display: none; }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #f3ece3;
+      --muted: #b8aba0;
+      --brand-orange: #f2a04b;
+      --brand-orange-deep: #d67b26;
+      --gold: #ffb765;
+      --cream: #191715;
+      --white: #25211e;
+      --line: rgba(245, 231, 214, .15);
+      --glass: rgba(38, 34, 30, .9);
+      --shadow: 0 18px 50px rgba(0, 0, 0, .28);
+    }
+    html[data-theme="dark"] .site-header { border-bottom-color: var(--line); background: rgba(25, 23, 21, .92); }
+    html[data-theme="dark"] .brand-mark { background: #fff; }
+    html[data-theme="dark"] .eyebrow { color: #e2a66f; }
+    html[data-theme="dark"] .nav-links a:not(.nav-visit),
+    html[data-theme="dark"] .community-point span,
+    html[data-theme="dark"] .footer-links { color: #c7b9ac; }
+    html[data-theme="dark"] .button-outline { border-color: var(--line); color: var(--ink); }
+    html[data-theme="dark"] .button-outline:hover { background: #302922; color: var(--brand-orange); }
+    html[data-theme="dark"] .value { border-color: var(--line); background: linear-gradient(145deg, #292521 0%, #211e1b 100%); }
+    html[data-theme="dark"] .value i { color: #d3c2b1; }
+    html[data-theme="dark"] .services { background: #211e1b; }
+    html[data-theme="dark"] .service-card { border-color: var(--line); background: rgba(48, 42, 36, .76); }
+    html[data-theme="dark"] .service-card:hover { background: #332c25; }
+    html[data-theme="dark"] .service-icon,
+    html[data-theme="dark"] .ministry-icon,
+    html[data-theme="dark"] .image-note-mark,
+    html[data-theme="dark"] .event-date { background: #493524; }
+    html[data-theme="dark"] .prayer-dialog-close:hover { background: #332c25; }
+    html[data-theme="dark"] .ministry-card { background: rgba(40, 36, 32, .76); }
+    html[data-theme="dark"] .ministry-card:hover { background: #302a24; }
+    html[data-theme="dark"] .events,
+    html[data-theme="dark"] .community { background: #211e1b; }
+    html[data-theme="dark"] .event-card { border-color: var(--line); background: rgba(48, 42, 36, .76); }
+    html[data-theme="dark"] .event-info .event-category { color: #e2a66f; }
+    html[data-theme="dark"] .quote { background: rgba(48, 42, 36, .7); color: #d3c2b1; }
+    html[data-theme="dark"] .map-card { background: #292521; }
+    html[data-theme="dark"] .map-card iframe { filter: grayscale(.85) invert(.88) hue-rotate(180deg); }
+    html[data-theme="dark"] .map-label { border-color: var(--line); background: rgba(38, 34, 30, .94); }
+    html[data-theme="dark"] .nav-links { background: rgba(25, 23, 21, .98); }
+    html[data-theme="dark"] .theme-icon-light { display: none; }
+    html[data-theme="dark"] .theme-icon-dark { display: block; }
+
     [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
     [data-reveal].visible { opacity: 1; transform: translateY(0); }
+    #snowfall {
+      position: fixed;
+      z-index: 15;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       [data-reveal] { opacity: 1; transform: none; }
@@ -413,6 +486,8 @@
     @media (max-width: 740px) {
       .container { width: min(var(--container), calc(100% - 36px)); }
       .nav-wrap { height: 70px; }
+      .theme-toggle { min-width: 42px; padding: 0; }
+      .theme-toggle span { display: none; }
       .menu-toggle { display: grid; }
       .nav-links {
         position: fixed;
@@ -510,8 +585,11 @@
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></symbol>
     <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4c-8 0-14 3-14 10a6 6 0 0 0 6 6c7 0 10-6 8-16ZM4 21c2-5 6-8 12-11"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></symbol>
   </svg>
+
+  <canvas id="snowfall" aria-hidden="true"></canvas>
 
   <header class="site-header">
     <div class="container nav-wrap">
@@ -519,6 +597,11 @@
         <span class="brand-mark"><img class="brand-logo" src="sbcf-logo.jpg" alt=""></span>
         <span class="brand-copy"><strong>SBCF</strong><span>San Bartolome Christian Fellowship</span></span>
       </a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Turn on dark mode" aria-pressed="false" title="Turn on dark mode">
+        <svg class="icon theme-icon-light" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon theme-icon-dark" aria-hidden="true"><use href="#i-sun"/></svg>
+        <span>Theme</span>
+      </button>
       <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">
         <svg class="icon menu-icon"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -793,6 +876,87 @@
   </footer>
 
   <script>
+  const themeToggle = document.querySelector("#theme-toggle");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  function setTheme(isDark) {
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    const action = isDark ? "Turn on light mode" : "Turn on dark mode";
+    themeToggle.setAttribute("aria-label", action);
+    themeToggle.title = action;
+    themeColor.content = isDark ? "#191715" : "#fffaf3";
+    localStorage.setItem("sbcf-theme", isDark ? "dark" : "light");
+  }
+
+  setTheme(localStorage.getItem("sbcf-theme") === "dark");
+  themeToggle.addEventListener("click", () => {
+    setTheme(document.documentElement.dataset.theme !== "dark");
+  });
+
+    const snowfall = document.querySelector("#snowfall");
+    const snowContext = snowfall.getContext("2d");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let snowflakes = [];
+    let snowFrame = 0;
+
+    function resizeSnowfall() {
+      window.cancelAnimationFrame(snowFrame);
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      snowfall.width = Math.round(window.innerWidth * pixelRatio);
+      snowfall.height = Math.round(window.innerHeight * pixelRatio);
+      snowfall.style.width = `${window.innerWidth}px`;
+      snowfall.style.height = `${window.innerHeight}px`;
+      snowContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+      const count = Math.min(130, Math.max(35, Math.round(window.innerWidth / 12)));
+      snowflakes = Array.from({ length: count }, () => createSnowflake(true));
+      drawSnow();
+    }
+
+    function createSnowflake(startAnywhere = false) {
+      return {
+        x: Math.random() * window.innerWidth,
+        y: startAnywhere ? Math.random() * window.innerHeight : -12,
+        radius: Math.random() * 2.2 + 0.8,
+        speed: Math.random() * 0.7 + 0.35,
+        drift: Math.random() * 0.45 - 0.225,
+        opacity: Math.random() * 0.5 + 0.45
+      };
+    }
+
+    function drawSnow() {
+      snowContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      snowContext.fillStyle = "#ffffff";
+
+      snowflakes.forEach((flake) => {
+        snowContext.globalAlpha = flake.opacity;
+        snowContext.beginPath();
+        snowContext.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        snowContext.fill();
+
+        if (!reducedMotion.matches) {
+          flake.y += flake.speed;
+          flake.x += flake.drift + Math.sin(flake.y * 0.012) * 0.12;
+          if (flake.y > window.innerHeight + 12) Object.assign(flake, createSnowflake());
+          if (flake.x > window.innerWidth + 12) flake.x = -12;
+          if (flake.x < -12) flake.x = window.innerWidth + 12;
+        }
+      });
+
+      snowContext.globalAlpha = 1;
+      if (!reducedMotion.matches) snowFrame = window.requestAnimationFrame(drawSnow);
+    }
+
+    function updateSnowMotion() {
+      window.cancelAnimationFrame(snowFrame);
+      drawSnow();
+    }
+
+    window.addEventListener("resize", resizeSnowfall);
+    reducedMotion.addEventListener?.("change", updateSnowMotion);
+    resizeSnowfall();
+
     const menuToggle = document.querySelector(".menu-toggle");
     const mainNav = document.querySelector("#main-nav");
 
